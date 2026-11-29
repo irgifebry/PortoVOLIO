@@ -170,9 +170,6 @@ function Hero() {
           </div>
 
           <div className="hero-visual">
-            <span className="sticker" style={{ position: "absolute", top: -16, right: 26, zIndex: 2 }}>
-              Design + code
-            </span>
             <Graphic kind="burst" className="graphic graphic--hero-burst" />
             <div className="portrait">
               <Photo
