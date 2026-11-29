@@ -23,7 +23,7 @@ npx tsc --noEmit
 - `components/` — `Nav`, `PanelVideo`, `Lens`, `Disclosure` (client components).
 - `public/portraits/*.svg` — empat poster kolase self-contained dari foto di `assets/photos/`.
 - `public/videos/`, `public/posters/` — demo proyek.
-- `reference/` — gambar acuan gaya visual.
+- `reference/` — gambar acuan gaya visual (lokal saja, tidak di-track di git).
 
 ## Environment
 

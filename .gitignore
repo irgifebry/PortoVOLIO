@@ -40,12 +40,9 @@ start.log
 # vercel
 .vercel
 
-# design-skill generated artifacts (direction.json is kept)
-.taste-skill/gate/
-.taste-skill/gate.json
-.taste-skill/build.json
-.taste-skill/history.json
-.taste-skill/layout-history.json
+# local-only design references and design-skill state
+/reference/
+/.taste-skill/
 
 # typescript
 *.tsbuildinfo
