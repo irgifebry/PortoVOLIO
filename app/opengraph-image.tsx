@@ -5,15 +5,14 @@ export const alt = "Irgi Febryansyah, UI/UX designer and full-stack engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BG = "#17120f";
-const BONE = "#f2ece0";
-const MUTED = "#b3a294";
-const ACCENT = "#e0a912";
+const BG = "#efe9e0";
+const BONE = "#22261f";
+const MUTED = "#5a5c53";
+const ACCENT = "#2e5b44";
 
 /**
- * Flat, no gradients and no rules — the same poster the site opens on,
- * in the site's own colours. next/og renders with a system sans, so the
- * weight is pushed rather than set in Archivo.
+ * Flat poster in the site's clay-pine palette. next/og renders with a
+ * system sans, so the weight is pushed rather than set in Hanken.
  */
 export default function OgImage() {
   return new ImageResponse(

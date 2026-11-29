@@ -1,54 +1,76 @@
 import type { Metadata } from "next";
+import { Anton, Caveat, Hanken_Grotesk, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import { BASE_URL, siteDescription, siteTitle } from "@/lib/projects";
 
-const BASE_URL = "https://irgifebry.vercel.app";
+const hanken = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--f-display",
+  display: "swap",
+});
 
-const TITLE = "Irgi Febryansyah — UI/UX design and engineering, one person";
-const DESCRIPTION =
-  "UI/UX designer and full-stack engineer in Indonesia. The same person draws the interface, writes the code and keeps it running. Available for freelance and collaboration.";
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--f-serif",
+  display: "swap",
+});
 
-/**
- * One family for the whole page. Archivo's `wdth` axis does the work that
- * three separate faces used to do: headlines are set at the narrowest cut and
- * the heaviest weight, running text relaxes back to normal width. The axis is
- * loaded explicitly -- without `axes: ["wdth"]` next/font serves the static
- * cut and `font-stretch` below is silently ignored.
- *
- * Both variable names survive from the previous build so that nothing
- * downstream has to churn.
- */
-/* Erode loaded via Fontshare link in <head> (see below) */
+const condensed = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--f-cond",
+  display: "swap",
+});
+
+const hand = Caveat({
+  subsets: ["latin"],
+  variable: "--f-hand",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  title: siteTitle,
+  description: siteDescription,
   metadataBase: new URL(BASE_URL),
   openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
+    title: siteTitle,
+    description: siteDescription,
     type: "website",
     url: BASE_URL,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Irgi Febryansyah — Designer / Engineer" }],
+    images: [
+      { url: "/opengraph-image", width: 1200, height: 630, alt: siteTitle },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
+    title: siteTitle,
+    description: siteDescription,
   },
   icons: { icon: "/favicon.svg" },
 };
-
-import SmoothScroll from "@/components/SmoothScroll";
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-type="service"
+      data-radius="soft"
+      className={`${hanken.variable} ${serif.variable} ${condensed.variable} ${hand.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-    <link rel="preconnect" href="https://api.fontshare.com" />
-    <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
-    <link href="https://api.fontshare.com/v2/css?f[]=erode@400,401,500,600&display=swap" rel="stylesheet" />
+        <meta name="page-type" content="service" />
+        <meta name="site-kind" content="other" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -75,35 +97,8 @@ export default function RootLayout({
             }),
           }}
         />
-        <script
-          dangerouslySetInnerHTML={{
-            /* Marks the document before first paint, so the hero's
-               masked-line reveal never flashes: the lines are already
-               below their clip when the page first renders, and with no
-               JavaScript at all the class is never set and the hero is
-               visible and simply still. */
-            __html: `document.documentElement.classList.add('js-lines');`,
-          }}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                document.documentElement.classList.remove('light');
-                document.documentElement.classList.add('dark');
-              } catch (_) {}
-            `,
-          }}
-        />
       </head>
-      <body className="min-h-full antialiased">
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        {/* Must mount BEFORE PageAnimations so getLenis() resolves in its effect */}
-        <SmoothScroll />
-        {children}
-      </body>
+      <body className="min-h-full antialiased">{children}</body>
     </html>
   );
 }

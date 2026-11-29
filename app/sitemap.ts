@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
+import { BASE_URL } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://irgifebry.vercel.app",
-      lastModified: new Date(),
+      url: BASE_URL,
       changeFrequency: "monthly",
       priority: 1,
     },

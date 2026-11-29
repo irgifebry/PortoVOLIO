@@ -1,7 +1,5 @@
-import type { Metadata } from "next";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Nav from "@/components/Nav";
-import PageAnimations from "@/components/PageAnimations";
 import PanelVideo from "@/components/PanelVideo";
 import Lens from "@/components/Lens";
 import Disclosure from "@/components/Disclosure";
@@ -17,15 +15,72 @@ import {
   figures,
   email,
 } from "@/lib/projects";
-import { getActivity, ACTIVITY_WEEKS, type Activity } from "@/lib/github";
-
-export const metadata: Metadata = {
-  title: "Irgi Febryansyah — UI/UX design and engineering, one person",
-  description:
-    "UI/UX designer and full-stack engineer in Indonesia. The same person draws the interface, writes the code and keeps it running.",
-};
+import { getActivity, type Activity } from "@/lib/github";
 
 export const revalidate = 3600;
+
+const ACCENT_WORDS = new Set(["design", "build", "ship", "handoff", "running"]);
+
+function Graphic({ kind, className }: { kind: "burst" | "eye" | "orbit"; className: string }) {
+  if (kind === "burst") {
+    return (
+      <svg className={className} viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+        <path d="M50 0 L58 34 L84 12 L66 40 L100 50 L66 60 L84 88 L58 66 L50 100 L42 66 L16 88 L34 60 L0 50 L34 40 L16 12 L42 34Z" />
+      </svg>
+    );
+  }
+  if (kind === "eye") {
+    return (
+      <svg className={className} viewBox="0 0 260 130" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" aria-hidden="true">
+        <path d="M12 66 Q130 -12 248 66 Q130 144 12 66Z" />
+        <circle cx="130" cy="66" r="30" />
+        <circle cx="130" cy="66" r="12" fill="currentColor" stroke="none" />
+        <path d="M130 96 L108 124 M130 96 L150 124 M12 66 L-2 44 M248 66 L262 44" />
+      </svg>
+    );
+  }
+  return (
+    <svg className={className} viewBox="0 0 320 320" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <ellipse cx="160" cy="160" rx="150" ry="72" transform="rotate(-22 160 160)" strokeDasharray="7 13" />
+      <ellipse cx="160" cy="160" rx="120" ry="58" transform="rotate(18 160 160)" strokeDasharray="3 12" />
+      <circle cx="160" cy="160" r="6" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function Scribble({ className }: { className: string }) {
+  return (
+    <svg className={`scribble ${className}`} viewBox="0 0 160 70" fill="none" aria-hidden="true">
+      <path
+        d="M8 50 C40 8, 118 6, 150 32 C160 44, 122 62, 60 58 C20 56, 5 44, 12 28"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/** Self-contained SVG: the raster is embedded, so it never breaks or
+    depends on a separate file request. */
+function Photo({
+  src,
+  label,
+  className = "",
+}: {
+  src: string;
+  label: string;
+  className?: string;
+}) {
+  return (
+    <div
+      role="img"
+      aria-label={label}
+      className={`photo ${className}`}
+      style={{ backgroundImage: `url(${src})` }}
+    />
+  );
+}
 
 export default async function Page() {
   const activity = await getActivity();
@@ -33,11 +88,9 @@ export default async function Page() {
   return (
     <>
       <Nav />
-      <PageAnimations />
-
       <main id="main">
         <Hero />
-        <Intro />
+        <Statement />
         <Work />
         <Capabilities />
         <Index />
@@ -45,70 +98,106 @@ export default async function Page() {
         <Numbers activity={activity} />
         <Experience />
         <Contact />
-        <Footer />
       </main>
+      <Footer />
     </>
   );
 }
 
 function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-bg px-[var(--margin)] pb-8 pt-[calc(var(--nav-h)+2rem)]"
-    >
-      <div className="flex items-start justify-between gap-6 text-small">
-        <span className="text-muted">Designer / Engineer</span>
-        <a href="#contact" className="arrow-link text-muted">
-          Start a project
-          <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
-      </div>
+    <section id="hero" className="section hero-section" data-enter>
+      <div className="wrap hero">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <svg className="hero-echo" viewBox="0 0 1000 220" aria-hidden="true">
+              <defs>
+                <filter id="rough-type">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+              </defs>
+              <text
+                x="0"
+                y="178"
+                filter="url(#rough-type)"
+                style={{ fontFamily: "var(--f-cond)", fontSize: 190 }}
+                fill="none"
+                stroke="rgba(242,236,224,0.34)"
+                strokeWidth="2"
+              >
+                PORTFOLIO
+              </text>
+            </svg>
+            <p className="notice muted">
+              10 shipped projects · 4 service areas — Indonesia
+            </p>
+            <h1 className="display">
+              Design it. <span className="circled">Ship</span> it. Keep it running.
+            </h1>
+            <p className="lead">
+              The same person draws the interface, writes the code and keeps it
+              running. No handoff, no translation loss.
+            </p>
+            <div className="hero-actions">
+              <a href="#contact" className="btn">
+                Start a project
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a href="#work" className="arrow-link">
+                See the work
+              </a>
+            </div>
+            <p className="hand" style={{ color: "#cfd3c6" }}>
+              same pair of hands
+            </p>
+          </div>
 
-      <h1
-        className="display w-full leading-[0.85] tracking-[-0.04em]"
-        data-hero-line
-        style={{ fontSize: "clamp(60px, 14vw, 220px)" }}
-      >
-        Irgi
-        <br />
-        Febryansyah
-      </h1>
+          <div className="hero-visual">
+            <span className="sticker" style={{ position: "absolute", top: -16, right: 26, zIndex: 2 }}>
+              Design + code
+            </span>
+            <Graphic kind="burst" className="graphic graphic--hero-burst" />
+            <div className="portrait">
+              <Photo
+                src="/portraits/portrait-2709.svg"
+                label="Irgi Febryansyah standing on a grassy field under a clear sky"
+                className="photo--hero"
+              />
+            </div>
+            <div className="fact-card">
+              <strong className="tnum">{figures.shipped.value}</strong>
+              shipped projects, one pair of hands
+            </div>
+          </div>
+        </div>
 
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <p className="max-w-[40ch] text-lead leading-tight">
-          The same person draws the interface, writes the code and keeps it
-          running.
-        </p>
-        <a href="#work" className="arrow-link">
-          See the work
-          <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
+        <div className="hero-foot">
+          <span>UI/UX design · Front-end · Mobile · Infrastructure</span>
+          <span className="tnum">Available for freelance work</span>
+        </div>
       </div>
     </section>
   );
 }
 
-function Intro() {
+function Statement() {
   return (
-    <section className="field-cream band">
-      <div className="shell grid gap-10 md:grid-cols-12" data-reveal>
-        <div className="md:col-span-5" data-reveal-item>
-          <h2 className="section-title">No handoff</h2>
-        </div>
-        <div className="md:col-span-6 md:col-start-7" data-reveal-item>
-          <p className="lead balance">{statement}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a href="#contact" className="btn btn-ink">
-              Start a project
-              <ArrowRight size={16} aria-hidden="true" />
-            </a>
-            <a href="#work" className="arrow-link">
-              See the work
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
+    <section className="section section--surface">
+      <div className="wrap">
+        <p className="statement">
+          {statement.split(" ").map((word, i) => {
+            const clean = word.toLowerCase().replace(/[^a-z]/g, "");
+            return (
+              <span
+                key={`${word}-${i}`}
+                className={`word${ACCENT_WORDS.has(clean) ? " is-accent" : ""}`}
+              >
+                {word}{" "}
+              </span>
+            );
+          })}
+        </p>
       </div>
     </section>
   );
@@ -116,59 +205,44 @@ function Intro() {
 
 function Work() {
   return (
-    <section id="work" className="bg-bg band">
-      <div className="shell" data-reveal>
-        <div className="mb-[var(--gap-head)] flex flex-wrap items-end justify-between gap-6">
-          <h2 className="section-title" data-reveal-item>
-            Work
-          </h2>
-          <p className="measure text-muted" data-reveal-item>
-            Six projects with footage of themselves. The rest live in the index
-            below.
+    <section id="work" className="section section--inv work-section">
+      <span className="vertical" aria-hidden="true">SELECTED WORK — 2026</span>
+      <Graphic kind="eye" className="graphic graphic--eye" />
+      <Graphic kind="orbit" className="graphic graphic--orbit" />
+      <div className="wrap">
+        <div className="section-head" style={{ position: "relative" }}>
+          <Scribble className="scribble--work" />
+          <h2 className="section-title">Selected work</h2>
+          <p className="lead muted">
+            Six projects with footage of themselves. Only the panel nearest the
+            middle of the screen plays.
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2" data-reveal>
+        <div className="work-grid">
           {panels.map((p) => (
-            <article
+            <a
               key={p.slug}
-              className="group relative overflow-hidden rounded-[24px] bg-s1"
-              data-reveal-item
+              href={p.url ?? "#work"}
+              className="work-card"
+              target={p.url ? "_blank" : undefined}
+              rel={p.url ? "noreferrer" : undefined}
+              aria-label={p.url ? `${p.title} (opens in a new tab)` : p.title}
             >
-              <div
-                className="group relative w-full overflow-hidden"
-                style={{ aspectRatio: "16/9" }}
-              >
-                <PanelVideo
-                  src={p.video}
-                  poster={p.poster}
-                  alt={p.alt}
-                  active={false}
-                  autoplay
-                />
+              <div className="work-card__media">
+                <PanelVideo src={p.video} poster={p.poster} alt={p.alt} />
               </div>
-              <div className="grid grid-cols-[1fr_auto] items-center gap-4 p-6">
-                <div>
-                  <h3 className="h3">{p.title}</h3>
-                  <p className="mt-1 text-muted">{p.kicker}</p>
-                  <p className="mt-1 text-small text-muted">
-                    <span className="tnum">{p.year}</span> · {p.role}
-                  </p>
-                </div>
-                {p.url && (
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="arrow-link text-small justify-self-end"
-                    aria-label={`${p.title} (opens in a new tab)`}
-                  >
-                    Visit
-                    <ArrowUpRight size={13} aria-hidden="true" />
-                  </a>
-                )}
+              <div className="work-card__body">
+                <span className="work-card__title">
+                  {p.title}
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </span>
+                <span className="work-card__meta">{p.kicker}</span>
+                <span className="work-card__meta tnum">
+                  {p.year} · {p.role}
+                </span>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </div>
@@ -178,8 +252,14 @@ function Work() {
 
 function Capabilities() {
   return (
-    <section id="services" className="field-lime band">
-      <div className="shell" data-reveal>
+    <section id="services" className="section">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 className="section-title">What I do</h2>
+          <p className="lead muted">
+            Two halves of the same job — decided in Figma, written in code.
+          </p>
+        </div>
         <Lens />
       </div>
     </section>
@@ -188,52 +268,37 @@ function Capabilities() {
 
 function Index() {
   return (
-    <section className="field-violet band">
-      <div className="shell" data-reveal>
-        <h2 className="section-title" data-reveal-item>
-          Also built
-        </h2>
-
-        <div className="mt-[var(--gap-head)]">
-          {indexProjects.map((p) => {
-            const body = (
-              <>
-                <p className="measure leading-relaxed">{p.subtitle}</p>
-                <p className="mt-4 text-small opacity-80">{p.meta}</p>
-              </>
-            );
-
-            return (
-              <Disclosure
-                key={p.slug}
-                className="bar"
-                data-reveal-item
-                summary={
-                  <>
-                    <span className="h3">{p.title}</span>
-                    <span className="small shrink-0 opacity-70">{p.meta}</span>
-                  </>
-                }
-              >
-                <div className="bar__body">
-                  {p.url ? (
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-block"
-                      aria-label={`${p.title} (opens in a new tab)`}
-                    >
-                      {body}
-                    </a>
-                  ) : (
-                    body
-                  )}
-                </div>
-              </Disclosure>
-            );
-          })}
+    <section className="section section--pink">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 className="section-title">Also built</h2>
         </div>
+        {indexProjects.map((p) => (
+          <Disclosure
+            key={p.slug}
+            summary={
+              <>
+                <span className="disclosure__title">{p.title}</span>
+                <span className="disclosure__meta">{p.meta}</span>
+              </>
+            }
+          >
+            <div className="disclosure__body">
+              <p>{p.subtitle}</p>
+              {p.url && (
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="arrow-link"
+                  aria-label={`${p.title} (opens in a new tab)`}
+                >
+                  View project
+                </a>
+              )}
+            </div>
+          </Disclosure>
+        ))}
       </div>
     </section>
   );
@@ -241,31 +306,31 @@ function Index() {
 
 function About({ activity }: { activity: Activity | null }) {
   return (
-    <section id="about" className="field-cream band">
-      <div className="shell" data-reveal>
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-6" data-reveal-item>
-            <h2 className="section-title">One person, both halves</h2>
-            <p className="measure mt-6 text-lg leading-relaxed">
-              {aboutParagraph}
-            </p>
-          </div>
-
-          <div className="md:col-span-5 md:col-start-8" data-reveal-item>
-            {activity && <CommitWall activity={activity} />}
-          </div>
+    <section id="about" className="section">
+      <div className="wrap" style={{ position: "relative" }}>
+        <Graphic kind="burst" className="graphic graphic--about-burst" />
+        <div className="section-head">
+          <h2 className="section-title">One person, both halves</h2>
         </div>
-
-        <div className="mt-[var(--gap-head)] grid gap-x-12 gap-y-8 md:grid-cols-2">
-          <div data-reveal-item>
-            <h3 className="h3">Designing and building</h3>
-            <p className="measure mt-3 leading-relaxed text-muted">
+        <div className="contact-grid contact-grid--with-photo">
+          <p className="lead measure">{aboutParagraph}</p>
+          {activity && <CommitWall activity={activity} />}
+          <Photo
+            src="/portraits/portrait-2707.svg"
+            label="Irgi Febryansyah in profile on an open field"
+            className="photo--profile"
+          />
+        </div>
+        <div className="tiles" style={{ marginTop: "clamp(48px, 6vw, 88px)" }}>
+          <div>
+            <h3 className="head">Designing</h3>
+            <p className="muted measure" style={{ marginTop: 12 }}>
               {stacks.design.join(", ")}.
             </p>
           </div>
-          <div data-reveal-item>
-            <h3 className="h3">Shipping and running</h3>
-            <p className="measure mt-3 leading-relaxed text-muted">
+          <div>
+            <h3 className="head">Shipping</h3>
+            <p className="muted measure" style={{ marginTop: 12 }}>
               {stacks.infra.join(", ")}.
             </p>
           </div>
@@ -275,97 +340,65 @@ function About({ activity }: { activity: Activity | null }) {
   );
 }
 
-const activityLevels = [
-  "bg-s2",
-  "bg-accent/25",
-  "bg-accent/50",
-  "bg-accent/75",
-  "bg-accent",
-] as const;
-
-const monthShort = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-];
-
-function formatDay(date: string): string {
-  const [year, month, day] = date.split("-").map(Number);
-  return `${day} ${monthShort[month - 1]} ${year}`;
-}
+const activityLevels = ["bg-surface", "opacity-30", "opacity-55", "opacity-78", "opacity-100"];
 
 function CommitWall({ activity }: { activity: Activity }) {
   return (
     <figure>
-      <figcaption className="flex items-baseline justify-between gap-3">
-        <span className="font-bold">GitHub activity</span>
-        <span className="tnum text-muted">{activity.total} commits</span>
+      <figcaption className="notice muted" style={{ display: "flex", justifyContent: "space-between", gap: 16 }}>
+        <span>GitHub activity</span>
+        <span className="tnum">{activity.total} commits</span>
       </figcaption>
-
       <div
         role="img"
-        aria-label={`GitHub commit activity: ${activity.total} ${
-          activity.total === 1 ? "commit" : "commits"
-        } across the last ${ACTIVITY_WEEKS} weeks.`}
-        className="commit-wall mt-4"
+        aria-label={`${activity.total} commits across the last ${activity.weeks.length} weeks.`}
+        className="commit-wall"
+        style={{ marginTop: 16 }}
       >
         {activity.weeks.map((week, wi) => (
           <div key={wi} className="commit-week">
             {week.map((day, di) => (
               <span
                 key={di}
-                title={
-                  day
-                    ? `${day.count} ${
-                        day.count === 1 ? "commit" : "commits"
-                      } on ${formatDay(day.date)}`
-                    : undefined
-                }
-                className={`commit-day ${
-                  day ? activityLevels[day.level] : "bg-transparent"
-                }`}
+                className={`commit-day ${day ? `bg-accent ${activityLevels[day.level]}` : "bg-transparent"}`}
+                title={day ? `${day.count} on ${day.date}` : undefined}
               />
             ))}
           </div>
         ))}
       </div>
-
-      <p className="mt-4 leading-relaxed text-muted">
-        {activity.total} commits over the last {ACTIVITY_WEEKS} weeks, read
-        live from the public contributions calendar.
-      </p>
     </figure>
   );
 }
 
 function Numbers({ activity }: { activity: Activity | null }) {
-  const commits = activity
-    ? { value: activity.total, note: `Commits in the last ${ACTIVITY_WEEKS} weeks, pulled from the public GitHub calendar at build time.` }
-    : { value: figures.shipped.value, note: "The shipped-project count, used while the contribution calendar is unreachable." };
-
   return (
-    <section className="field-violet band">
-      <div className="shell" data-reveal>
-        <h2 className="section-title mb-[var(--gap-head)]" data-reveal-item>
-          What the work adds up to
-        </h2>
-
-        <div className="tiles mt-[var(--gap-head)]">
-          <div className="tile tile--tall field-cream" data-reveal-item>
-            <span className="tile__figure tnum">{commits.value}</span>
-            <span className="max-w-[34ch] leading-relaxed">{commits.note}</span>
-          </div>
-
-          <div className="tile tile--mid field-cream" data-reveal-item>
-            <span className="tile__figure tnum">{figures.shipped.value}</span>
-            <span className="max-w-[30ch] leading-relaxed">
-              {figures.shipped.label}. {figures.shipped.note}
+    <section className="section section--sky">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 className="section-title">What it adds up to</h2>
+        </div>
+        <div className="tiles">
+          <div className="tile tile--accent">
+            <span className="tile__figure tnum">
+              {activity ? activity.total : figures.shipped.value}
+            </span>
+            <span className="tile__note">
+              {activity
+                ? `Commits over the last ${activity.weeks.length} weeks, from the public GitHub calendar.`
+                : `${figures.shipped.label}. ${figures.shipped.note}`}
             </span>
           </div>
-
-          <div className="tile tile--low field-cream" data-reveal-item>
+          <div className="tile">
+            <span className="tile__figure tnum">{figures.shipped.value}</span>
+            <span className="tile__note">
+              {figures.shipped.label}. Projects with footage, plus work in the index.
+            </span>
+          </div>
+          <div className="tile tile--inv">
             <span className="tile__figure tnum">{figures.areas.value}</span>
-            <span className="max-w-[30ch] leading-relaxed">
-              {figures.areas.label}. {figures.areas.note}
+            <span className="tile__note">
+              {figures.areas.label}. All shipped by the same person.
             </span>
           </div>
         </div>
@@ -376,30 +409,32 @@ function Numbers({ activity }: { activity: Activity | null }) {
 
 function Experience() {
   return (
-    <section className="field-lime band">
-      <div className="shell" data-reveal>
-        <h2 className="section-title mb-[var(--gap-head)]" data-reveal-item>
-          Experience
-        </h2>
-
-        <div className="field-cream p-[clamp(1.5rem,4vw,3.5rem)]" data-reveal-item>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+    <section className="section">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 className="section-title">Experience</h2>
+          <p className="notice muted tnum">{fieldLog.period}</p>
+        </div>
+        <div className="contact-grid">
+          <div>
             <h3 className="head">{fieldLog.title}</h3>
-            <p className="tnum text-lead font-bold">{fieldLog.period}</p>
+            <p className="lead muted" style={{ marginTop: 10 }}>
+              {fieldLog.role}
+            </p>
+            <ul className="measure" style={{ marginTop: 36, display: "grid", gap: 10 }}>
+              {fieldLog.items.map((item) => (
+                <li key={item} className="notice">
+                  <span className="accent" aria-hidden="true">— </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <p className="mt-3 text-lead">{fieldLog.role}</p>
-
-          <ul className="mt-8 flex max-w-[68ch] flex-col gap-3 text-lg leading-relaxed">
-            {fieldLog.items.map((item) => (
-              <li key={item} className="flex gap-4">
-                <span aria-hidden="true" className="select-none font-bold">
-                  &mdash;
-                </span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+          <Photo
+            src="/portraits/portrait-2948.svg"
+            label="Irgi Febryansyah crouching beside a blue bus"
+            className="photo--square"
+          />
         </div>
       </div>
     </section>
@@ -408,29 +443,30 @@ function Experience() {
 
 function Contact() {
   return (
-    <section id="contact" className="field-cream band">
-      <div className="shell">
-        <div className="grid gap-10 md:grid-cols-12" data-reveal>
-          <div className="md:col-span-5" data-reveal-item>
-            <h2 className="section-title">Available</h2>
-            <p className="measure mt-5 text-lg leading-relaxed">
-              {contactLead}
-            </p>
-          </div>
-
-          <div className="md:col-span-7" data-reveal-item>
-            <a href={`mailto:${email}`} className="row-link field-violet">
-              <span className="row-link__long">{email}</span>
-              <span className="row-link__tag">Write to Irgi</span>
-            </a>
-
+    <section id="contact" className="section">
+      <div className="wrap">
+        <div className="section-head" style={{ position: "relative" }}>
+          <Scribble className="scribble--contact" />
+          <h2 className="section-title">Available</h2>
+          <p className="lead muted">{contactLead}</p>
+          <span className="sticker sticker--orange">Freelance — 2026</span>
+          <p className="hand muted" style={{ gridColumn: "1 / -1" }}>
+            replies within a business day
+          </p>
+        </div>
+        <div className="contact-grid contact-grid--with-photo">
+          <a href={`mailto:${email}`} className="row-link">
+            <span className="row-link__long">{email}</span>
+            <span className="row-link__tag">Write to Irgi</span>
+          </a>
+          <div>
             {socials.map((s) => (
               <a
                 key={s.label}
                 href={s.url}
                 target="_blank"
                 rel="noreferrer"
-                className="row-link field-violet mt-[6px]"
+                className="row-link"
                 aria-label={`${s.label}, ${s.handle} (opens in a new tab)`}
               >
                 <span>{s.label}</span>
@@ -438,6 +474,11 @@ function Contact() {
               </a>
             ))}
           </div>
+          <Photo
+            src="/portraits/portrait-2676.svg"
+            label="Irgi Febryansyah on a beach at sunset"
+            className="photo--tall"
+          />
         </div>
       </div>
     </section>
@@ -446,14 +487,10 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="bg-bg">
-      <div className="shell flex flex-col items-start gap-2 pb-8 pt-[var(--gap-block)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-        <p className="text-small text-muted">
-          Design &amp; engineering, from Indonesia
-        </p>
-        <span className="tnum text-small text-muted">
-          &copy; {new Date().getFullYear()}
-        </span>
+    <footer className="section--inv footer">
+      <div className="wrap footer__inner">
+        <span>Design &amp; engineering, from Indonesia</span>
+        <span className="tnum">© {new Date().getFullYear()}</span>
       </div>
     </footer>
   );

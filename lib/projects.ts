@@ -1,9 +1,14 @@
 /* =================================================================
-   CONTENT
+   CONTENT + SITE CONSTANTS
    -----------------------------------------------------------------
    Every word on the page lives here. The page in app/page.tsx holds
    layout only.
    ================================================================= */
+
+export const BASE_URL = "https://irgifebry.vercel.app";
+export const siteTitle = "Irgi Febryansyah — UI/UX design and engineering, one person";
+export const siteDescription =
+  "UI/UX designer and full-stack engineer in Indonesia. The same person draws the interface, writes the code and keeps it running.";
 
 /* ------------------------------------------------------------------
    THE PINNED RUN — four projects that have real footage of themselves.
@@ -295,7 +300,7 @@ export const figures = {
   shipped: {
     value: panels.length + indexProjects.length,
     label: "projects shipped",
-    note: "Five client and personal builds with footage, plus four open-source and client projects listed under Also built.",
+    note: "Projects with footage, plus the open-source and client work listed under Also built.",
   },
   areas: {
     value: services.length,

@@ -21,17 +21,8 @@ import { services } from "@/lib/projects";
 export default function Lens() {
   return (
     <>
-      {/* The heading sits ABOVE the control, not below it. A small label
-          directly above a heading reads as an eyebrow, and here it would
-          also be a control with nowhere to live.
-
-          `section-title`, not `head`: the four capability names below it
-          are set at `--text-head`, so a `head` heading here was the same
-          size as the rows it introduces and the red field read as one
-          undifferentiated block of type. */}
-      <h2 className="section-title">What I do</h2>
-
-      <fieldset className="lens mt-[var(--gap-head)]">
+      {/* The section heading lives in app/page.tsx so each section has one h2. */}
+      <fieldset className="lens">
         <legend className="sr-only">
           View the capabilities as designer or as engineer
         </legend>
