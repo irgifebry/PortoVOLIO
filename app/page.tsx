@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Nav from "@/components/Nav";
+import PageMotion from "@/components/PageMotion";
 import PanelVideo from "@/components/PanelVideo";
 import Lens from "@/components/Lens";
 import Disclosure from "@/components/Disclosure";
@@ -87,9 +88,12 @@ export default async function Page() {
 
   return (
     <>
+      <div className="page-curtain" aria-hidden="true" />
       <Nav />
+      <PageMotion />
       <main id="main">
         <Hero />
+        <Ticker />
         <Statement />
         <Work />
         <Capabilities />
@@ -101,6 +105,18 @@ export default async function Page() {
       </main>
       <Footer />
     </>
+  );
+}
+
+function Ticker() {
+  const line = "DESIGN ✳ BUILD ✳ SHIP ✳ REPEAT ✳ ";
+  return (
+    <div className="ticker" aria-hidden="true">
+      <div className="ticker__track">
+        <span>{line.repeat(4)}</span>
+        <span>{line.repeat(4)}</span>
+      </div>
+    </div>
   );
 }
 
@@ -185,7 +201,7 @@ function Statement() {
   return (
     <section className="section section--surface">
       <div className="wrap">
-        <p className="statement">
+        <p className="statement" data-reveal>
           {statement.split(" ").map((word, i) => {
             const clean = word.toLowerCase().replace(/[^a-z]/g, "");
             return (
@@ -210,16 +226,16 @@ function Work() {
       <Graphic kind="eye" className="graphic graphic--eye" />
       <Graphic kind="orbit" className="graphic graphic--orbit" />
       <div className="wrap">
-        <div className="section-head" style={{ position: "relative" }}>
+        <div className="section-head" data-reveal style={{ position: "relative" }}>
           <Scribble className="scribble--work" />
-          <h2 className="section-title">Selected work</h2>
-          <p className="lead muted">
+          <h2 className="section-title" data-reveal-item>Selected work</h2>
+          <p className="lead muted" data-reveal-item>
             Six projects with footage of themselves. Only the panel nearest the
             middle of the screen plays.
           </p>
         </div>
 
-        <div className="work-grid">
+        <div className="work-grid" data-reveal>
           {panels.map((p) => (
             <a
               key={p.slug}
@@ -254,7 +270,7 @@ function Capabilities() {
   return (
     <section id="services" className="section">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal>
           <h2 className="section-title">What I do</h2>
           <p className="lead muted">
             Two halves of the same job — decided in Figma, written in code.
@@ -270,7 +286,7 @@ function Index() {
   return (
     <section className="section section--pink">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal>
           <h2 className="section-title">Also built</h2>
         </div>
         {indexProjects.map((p) => (
@@ -309,10 +325,10 @@ function About({ activity }: { activity: Activity | null }) {
     <section id="about" className="section">
       <div className="wrap" style={{ position: "relative" }}>
         <Graphic kind="burst" className="graphic graphic--about-burst" />
-        <div className="section-head">
+        <div className="section-head" data-reveal>
           <h2 className="section-title">One person, both halves</h2>
         </div>
-        <div className="contact-grid contact-grid--with-photo">
+        <div className="contact-grid contact-grid--with-photo" data-reveal>
           <p className="lead measure">{aboutParagraph}</p>
           {activity && <CommitWall activity={activity} />}
           <Photo
@@ -321,7 +337,7 @@ function About({ activity }: { activity: Activity | null }) {
             className="photo--profile"
           />
         </div>
-        <div className="tiles" style={{ marginTop: "clamp(48px, 6vw, 88px)" }}>
+        <div className="tiles" style={{ marginTop: "clamp(48px, 6vw, 88px)" }} data-reveal>
           <div>
             <h3 className="head">Designing</h3>
             <p className="muted measure" style={{ marginTop: 12 }}>
@@ -375,10 +391,10 @@ function Numbers({ activity }: { activity: Activity | null }) {
   return (
     <section className="section section--sky">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal>
           <h2 className="section-title">What it adds up to</h2>
         </div>
-        <div className="tiles">
+        <div className="tiles" data-reveal>
           <div className="tile tile--accent">
             <span className="tile__figure tnum">
               {activity ? activity.total : figures.shipped.value}
@@ -411,11 +427,11 @@ function Experience() {
   return (
     <section className="section">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal>
           <h2 className="section-title">Experience</h2>
           <p className="notice muted tnum">{fieldLog.period}</p>
         </div>
-        <div className="contact-grid">
+        <div className="contact-grid" data-reveal>
           <div>
             <h3 className="head">{fieldLog.title}</h3>
             <p className="lead muted" style={{ marginTop: 10 }}>
@@ -445,7 +461,7 @@ function Contact() {
   return (
     <section id="contact" className="section">
       <div className="wrap">
-        <div className="section-head" style={{ position: "relative" }}>
+        <div className="section-head" data-reveal style={{ position: "relative" }}>
           <Scribble className="scribble--contact" />
           <h2 className="section-title">Available</h2>
           <p className="lead muted">{contactLead}</p>
@@ -454,7 +470,7 @@ function Contact() {
             replies within a business day
           </p>
         </div>
-        <div className="contact-grid contact-grid--with-photo">
+        <div className="contact-grid contact-grid--with-photo" data-reveal>
           <a href={`mailto:${email}`} className="row-link">
             <span className="row-link__long">{email}</span>
             <span className="row-link__tag">Write to Irgi</span>
@@ -488,7 +504,7 @@ function Contact() {
 function Footer() {
   return (
     <footer className="section--inv footer">
-      <div className="wrap footer__inner">
+      <div className="wrap footer__inner" data-reveal>
         <span>Design &amp; engineering, from Indonesia</span>
         <span className="tnum">© {new Date().getFullYear()}</span>
       </div>

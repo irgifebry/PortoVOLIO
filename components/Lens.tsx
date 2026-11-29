@@ -50,7 +50,7 @@ export default function Lens() {
           </label>
         </div>
 
-        <div className="lens__panels mt-[var(--gap-block)]">
+        <div className="lens__panels mt-[var(--gap-block)]" data-reveal>
           {services.map((s) => (
             <div className="capability" key={s.title} data-reveal-item>
               <h3 className="capability__name">{s.title}</h3>
