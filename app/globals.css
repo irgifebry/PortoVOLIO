@@ -206,8 +206,9 @@
   .commit-day { aspect-ratio: 1; border-radius: 1px; }
 
   /* Contact */
-  .row-link { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding: 22px 0; border-top: var(--hair); font-size: clamp(22px, 3.2vw, 44px); letter-spacing: -0.03em; transition: color 180ms ease, padding-left 180ms ease; }
-  .row-link:hover { color: var(--color-accent); padding-left: 10px; }
+  .row-link { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding: 22px 0; border-top: var(--hair); font-size: clamp(22px, 3.2vw, 44px); letter-spacing: -0.03em; transition: color 220ms ease, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .row-link:hover { color: var(--color-accent); transform: translateX(6px); }
+  @media (max-width: 480px) { .row-link:hover { transform: none; } }
   .row-link__tag { font-size: 14px; letter-spacing: 0; }
   .contact-grid { display: grid; gap: 48px; align-items: start; }
   @media (min-width: 900px) { .contact-grid { grid-template-columns: 5fr 6fr; gap: 80px; } }
@@ -275,6 +276,10 @@
       transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     html.motion [data-reveal].is-in > *, html.motion [data-reveal].is-in [data-reveal-item] { opacity: 1; transform: none; }
+    /* The reveal state is more specific than .row-link:hover, so restore the
+       link's own hover transform once its group has opened. */
+    html.motion [data-reveal].is-in > .row-link { transition: color 220ms ease, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+    html.motion [data-reveal].is-in > .row-link:hover { transform: translateX(6px); }
     html.motion [data-reveal] > *:nth-child(2) { transition-delay: 90ms; }
     html.motion [data-reveal] > *:nth-child(3) { transition-delay: 150ms; }
     html.motion [data-reveal] > *:nth-child(4) { transition-delay: 210ms; }
