@@ -126,8 +126,8 @@ export const indexProjects: IndexProject[] = [
     slug: "u-cademy-lms",
     title: "U-Cademy LMS",
     subtitle:
-      "A hybrid-learning LMS for UIKA: class management, computer-based tests, discussion forums, and certification that issues itself. Wireframes through to interactive prototype, web and Android.",
-    meta: "UIKA · 2026",
+      "UI design in Figma for a hybrid-learning LMS at UIKA: class management, computer-based tests, discussion forums and certification flows. Wireframes, interactive prototype and design system. The client's team wrote the frontend; this was a design-only engagement.",
+    meta: "UIKA · UI design in Figma · 2026",
   },
   {
     slug: "rygent",
@@ -161,9 +161,9 @@ export const indexProjects: IndexProject[] = [
 
    The bullet lists are split into the two halves on purpose: `design`
    is what gets decided in Figma, `build` is what gets written to make
-   it real. Both are real work, and the page's whole claim is that the
-   same pair of hands does both. The lens toggle switches between them,
-   so it is showing two true things rather than reshuffling one.
+   it real. Most work is done by the same pair of hands; U-Cademy is the
+   stated exception — Figma UI only, frontend by the client's team. The
+   lens toggle switches between the two halves.
    ------------------------------------------------------------------ */
 
 export type Service = {
@@ -178,7 +178,7 @@ export const services: Service[] = [
   {
     title: "Product & UI Design",
     blurb:
-      "Wireframes, interactive prototypes and design systems in Figma, then the implementation. The person who drew it also writes it.",
+      "Wireframes, interactive prototypes and design systems in Figma. U-Cademy LMS was a Figma-only UI engagement; the client's engineers built the frontend.",
     design: [
       "Wireframes and user flows",
       "Interactive prototypes",
