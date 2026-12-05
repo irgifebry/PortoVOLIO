@@ -127,7 +127,7 @@ export const indexProjects: IndexProject[] = [
     title: "U-Cademy LMS",
     subtitle:
       "UI design in Figma for a hybrid-learning LMS at UIKA: class management, computer-based tests, discussion forums and certification flows. Wireframes, interactive prototype and design system. The client's team wrote the frontend; this was a design-only engagement.",
-    meta: "UIKA · UI design in Figma · 2026",
+    meta: "UIKA · 2026",
   },
   {
     slug: "rygent",
@@ -178,7 +178,7 @@ export const services: Service[] = [
   {
     title: "Product & UI Design",
     blurb:
-      "Wireframes, interactive prototypes and design systems in Figma. U-Cademy LMS was a Figma-only UI engagement; the client's engineers built the frontend.",
+      "Wireframes, interactive prototypes and design systems in Figma. On U-Cademy I designed the UI in Figma only — I did not write the frontend; the client's engineers did.",
     design: [
       "Wireframes and user flows",
       "Interactive prototypes",
@@ -186,11 +186,11 @@ export const services: Service[] = [
       "Accessibility and contrast passes",
     ],
     build: [
-      "Interface written in HTML and CSS",
-      "The design file and the CSS stay in step",
-      "Component states built, not implied",
+      "Annotated handoff specs for the client's engineers",
+      "Component states defined in Figma",
+      "Contrast and accessibility checked in Figma",
     ],
-    proof: { label: "U-Cademy LMS", url: undefined },
+    proof: { label: "U-Cademy LMS — Figma UI only", url: undefined },
   },
   {
     title: "Web Engineering",

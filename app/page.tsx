@@ -270,7 +270,7 @@ function Capabilities() {
         <div className="section-head" data-reveal>
           <h2 className="section-title">What I do</h2>
           <p className="lead muted">
-            Two halves of the same job — decided in Figma, written in code.
+            Two halves of the job — decided in Figma, written in code. U-Cademy was Figma-only; its frontend was built by the client.
           </p>
         </div>
         <Lens />
